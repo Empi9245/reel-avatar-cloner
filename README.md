@@ -1,8 +1,8 @@
-# Reel Avatar Cloner (`v5.0.0`) — Universal AI Video & Avatar Studio
+# Reel Avatar Cloner (`v5.1.0`) — Universal AI Video & Avatar Studio
 
 An open-source, production-tested AI agent skill for **cloning viral Reels/TikToks 1:1 with any custom character** and directing **high-budget AI commercials, UGC creator Reels, motion-graphics demos, and custom avatar Cast Kits** — across Windows, macOS, and Linux.
 
-Includes a **zero-dependency Setup Doctor** (`scripts/check_setup.py`) that automatically checks tools (FFmpeg, Node.js for Remotion, Python packages, Google Flow `gflow-cli`, Gemini API, `yt-dlp`), guides missing installations, lets the user pick their **Video / Photo / Voice providers** + **Custom Character** (or test immediately with the bundled **`@Eva` demo cast**), and presents **5 ready-to-run video production formats**.
+Includes a **zero-dependency Setup Doctor** (`scripts/check_setup.py`) that automatically checks tools (FFmpeg, Node.js for Remotion, Python packages, Google Flow `gflow-cli`, Gemini API, `yt-dlp`), audits **companion Motion/Remotion/HyperFrames skills**, guides missing installations, lets the user pick their **Video / Photo / Voice providers** + **Custom Character** (or test immediately with the bundled **`@Eva` demo cast**), and presents **5 ready-to-run video production formats**.
 
 ---
 
@@ -45,12 +45,26 @@ Once installed, open your project folder with your AI assistant and send this me
 
 The agent will automatically run `scripts/check_setup.py --json`, guide you through installing anything missing, connect your preferred providers, configure your character in `./characters/<name>/` (or use the bundled `@Eva` demo), and let you pick a format!
 
-### 3. Optional Pre-Install Check (Manual Terminal Run)
+### 3. Recommended Companion Motion Pack (Remotion + HyperFrames + Anti-Slop)
+
+For maximum motion-graphics quality in Remotion & HyperFrames projects, also install the verified open-source companion skills (audited automatically by `check_setup.py --print-motion-install`):
+
+```bash
+npx --yes skills add remotion-dev/skills --skill "*" -y --copy
+npx --yes skills add heygen-com/hyperframes --skill "*" -y --copy
+npx --yes skills add Remocn/remocn --skill remocn -y --copy
+npx --yes skills add Tejashmakwana/motionmaxxing --skill motionmaxxing -y --copy
+npx --yes skills add greensock/gsap-skills --skill gsap-core --skill gsap-timeline --skill gsap-plugins -y --copy
+npx --yes skills add LottieFiles/motion-design-skill --skill motion-design -y --copy
+```
+
+### 4. Optional Pre-Install Check (Manual Terminal Run)
 
 If you want to inspect your machine yourself before starting:
 
 ```bash
 python .agents/skills/reel-avatar-cloner/scripts/check_setup.py
+python .agents/skills/reel-avatar-cloner/scripts/check_setup.py --print-motion-install
 pip install -r .agents/skills/reel-avatar-cloner/requirements.txt
 cp .agents/skills/reel-avatar-cloner/.env.example .env
 ```
@@ -96,6 +110,7 @@ reel-avatar-cloner/
 │   └── evals.json                               # Trigger & workflow regression eval scenarios (v5.0.0)
 ├── references/
 │   ├── onboarding-and-formats.md                # Phase 0 setup doctor guide, OS installers, providers & 5 video formats
+│   ├── motion-graphics-remotion-and-hyperframes.md # Remotion/Elements/Remocn + HyperFrames/MotionMaxxing/GSAP anti-slop bible
 │   ├── hollywood-commercial-production-bible.md # Screenwriting, treatment, production design, costume/props & color script
 │   ├── de-slop-and-photorealism-masterclass.md  # De-slop realism, character sheets, FACS acting & Gate #1 face audits
 │   ├── shot-director-and-video-engines.md       # Camera/FOV°, Seedance 2.5 17-block spine, gflow veo-lite & Gate #2 trims

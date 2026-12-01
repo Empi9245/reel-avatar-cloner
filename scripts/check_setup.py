@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Cross-platform dependency, provider, and character setup doctor for reel-avatar-cloner (v5.0.0).
+"""Cross-platform dependency, provider, companion motion skill, and character setup doctor for reel-avatar-cloner (v5.1.0).
 
 Uses Python standard library ONLY so it runs safely on a fresh machine before pip packages are installed.
 
 Subcommands / Modes:
   python check_setup.py                   Human-readable setup audit & install instructions
   python check_setup.py --json            Machine-readable JSON report for AI agents
+  python check_setup.py --print-motion-install
+                                          Print install commands for missing Remotion/HyperFrames/Motion skills
   python check_setup.py --init-character "Marco"
                                           Create ./characters/marco/{photos,voice,cast_kit} + character.json
   python check_setup.py --save-profile --video-provider google_flow --image-provider google_flow \
@@ -260,6 +262,101 @@ def detect_characters(workdir: Path) -> dict[str, Any]:
     }
 
 
+def _extract_skill_version(skill_md: Path) -> str | None:
+    try:
+        head = skill_md.read_text(encoding="utf-8", errors="ignore").splitlines()[:25]
+    except OSError:
+        return None
+    for line in head:
+        m = re.match(r"^\s*version:\s*[\"']?([^\"'\s]+)", line)
+        if m:
+            return m.group(1)
+    return None
+
+
+def detect_companion_skills(workdir: Path) -> dict[str, Any]:
+    raw_roots = [
+        SKILL_DIR.parent,
+        workdir / ".agents" / "skills",
+        workdir / ".claude" / "skills",
+        Path.home() / ".agents" / "skills",
+        Path.home() / ".claude" / "skills",
+    ]
+    roots: list[Path] = []
+    seen_roots: set[str] = set()
+    for r in raw_roots:
+        try:
+            key = str(r.resolve())
+        except OSError:
+            key = str(r)
+        if key not in seen_roots and r.is_dir():
+            seen_roots.add(key)
+            roots.append(r)
+
+    packs = [
+        (
+            "remotion_skills",
+            "Remotion Official Skills (incl. remotion-elements)",
+            ["remotion-best-practices", "remotion-elements"],
+            'npx --yes skills add remotion-dev/skills --skill "*" -y --copy',
+        ),
+        (
+            "hyperframes_skills",
+            "HyperFrames Official Skills (HTML/GSAP video + registry)",
+            ["hyperframes", "hyperframes-registry"],
+            'npx --yes skills add heygen-com/hyperframes --skill "*" -y --copy',
+        ),
+        (
+            "remocn",
+            "Remocn Component Skill (935 MIT Remotion primitives)",
+            ["remocn"],
+            "npx --yes skills add Remocn/remocn --skill remocn -y --copy",
+        ),
+        (
+            "motionmaxxing",
+            "MotionMaxxing (4,288 measured moves & G0-G5 anti-slop QA)",
+            ["motionmaxxing"],
+            "npx --yes skills add Tejashmakwana/motionmaxxing --skill motionmaxxing -y --copy",
+        ),
+        (
+            "gsap_skills",
+            "GSAP Official Skills (core, timeline, plugins)",
+            ["gsap-core", "gsap-timeline", "gsap-plugins"],
+            "npx --yes skills add greensock/gsap-skills --skill gsap-core --skill gsap-timeline --skill gsap-plugins -y --copy",
+        ),
+        (
+            "motion_design",
+            "LottieFiles Universal Motion Design Principles",
+            ["motion-design"],
+            "npx --yes skills add LottieFiles/motion-design-skill --skill motion-design -y --copy",
+        ),
+    ]
+
+    results: dict[str, Any] = {}
+    for key, label, required_dirs, install_cmd in packs:
+        found: dict[str, str] = {}
+        versions: dict[str, str] = {}
+        for req_name in required_dirs:
+            for root in roots:
+                skill_md = root / req_name / "SKILL.md"
+                if skill_md.is_file():
+                    found[req_name] = str(skill_md.parent)
+                    ver = _extract_skill_version(skill_md)
+                    if ver:
+                        versions[req_name] = ver
+                    break
+        missing_parts = [n for n in required_dirs if n not in found]
+        results[key] = {
+            "label": label,
+            "installed": len(missing_parts) == 0,
+            "present": sorted(found.keys()),
+            "missing": missing_parts,
+            "versions": versions,
+            "install": install_cmd,
+        }
+    return results
+
+
 def run_audit(workdir: Path) -> dict[str, Any]:
     os_name = detect_os()
     env_vals = load_env_values(workdir)
@@ -321,6 +418,8 @@ def run_audit(workdir: Path) -> dict[str, Any]:
     if core_py_missing:
         missing_required.append({"item": f"Python core packages ({', '.join(core_py_missing)})", "install": install_hint("python_core", os_name)})
 
+    companion_skills = detect_companion_skills(workdir)
+
     missing_optional: list[dict[str, str]] = []
     if not cli["node"]["ok"]:
         missing_optional.append({"item": "node>=18 (for Remotion)", "install": install_hint("node", os_name)})
@@ -334,6 +433,9 @@ def run_audit(workdir: Path) -> dict[str, Any]:
         missing_optional.append({"item": "onnxruntime (for zero-halo LaMa cleaning)", "install": install_hint("onnxruntime", os_name)})
     if not py_pkgs["rembg"]:
         missing_optional.append({"item": "rembg (for 3D alpha pop-out PIP)", "install": install_hint("rembg", os_name)})
+    for pack in companion_skills.values():
+        if not pack["installed"]:
+            missing_optional.append({"item": f"skill: {pack['label']}", "install": pack["install"]})
 
     providers = {
         "video": {
@@ -375,7 +477,7 @@ def run_audit(workdir: Path) -> dict[str, Any]:
     ]
 
     return {
-        "skill_version": "5.0.0",
+        "skill_version": "5.1.0",
         "os": os_name,
         "workdir": str(workdir),
         "skill_dir": str(SKILL_DIR),
@@ -384,6 +486,7 @@ def run_audit(workdir: Path) -> dict[str, Any]:
         "python_packages": py_pkgs,
         "providers": providers,
         "characters": detect_characters(workdir),
+        "companion_skills": companion_skills,
         "missing_required": missing_required,
         "missing_optional": missing_optional,
         "formats": formats,
@@ -435,7 +538,7 @@ def save_profile(args: argparse.Namespace, workdir: Path) -> Path:
         existing["character"] = args.character
     if args.character_dir:
         existing["character_dir"] = args.character_dir
-    existing["skill_version"] = "5.0.0"
+    existing["skill_version"] = "5.1.0"
     prof_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
     return prof_path
 
@@ -478,6 +581,14 @@ def print_human(report: dict[str, Any]) -> None:
     else:
         print("  - Custom avatar : none yet (run --init-character \"<Name>\" to create one)")
 
+    print("\n[4b] Companion Motion / Remotion / HyperFrames Skills:")
+    for sk in report["companion_skills"].values():
+        if sk["installed"]:
+            ver_txt = ", ".join(f"{k}={v}" for k, v in sk["versions"].items())
+            print(f"  - {sk['label']:54s}: OK" + (f" ({ver_txt})" if ver_txt else ""))
+        else:
+            print(f"  - {sk['label']:54s}: MISSING -> {sk['install']}")
+
     if report["missing_required"]:
         print("\n[!] MISSING REQUIRED DEPENDENCIES (Install First):")
         for m in report["missing_required"]:
@@ -504,6 +615,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Check dependencies, providers & characters for reel-avatar-cloner.")
     ap.add_argument("--workdir", default=".", help="Project working directory (defaults to CWD).")
     ap.add_argument("--json", action="store_true", help="Output structured JSON.")
+    ap.add_argument("--print-motion-install", action="store_true", help="Print copy-paste install commands for missing Remotion/HyperFrames/Motion skills.")
     ap.add_argument("--init-character", default="", help="Initialize ./characters/<slug>/ template folder.")
     ap.add_argument("--save-profile", action="store_true", help="Save .reel-studio-profile.json in --workdir.")
     ap.add_argument("--video-provider", default="")
@@ -537,6 +649,17 @@ def main() -> None:
         did_action = True
 
     if did_action:
+        return
+
+    if args.print_motion_install:
+        skills = detect_companion_skills(workdir)
+        missing = [s for s in skills.values() if not s["installed"]]
+        if not missing:
+            print("# All 6 recommended Remotion/HyperFrames/Motion companion skill packs are already installed.")
+        else:
+            print("# Install missing Remotion / HyperFrames / Motion companion skills:")
+            for s in missing:
+                print(s["install"])
         return
 
     report = run_audit(workdir)

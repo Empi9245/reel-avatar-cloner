@@ -30,6 +30,21 @@ python <skill_dir>/scripts/check_setup.py --json
 
 > **Important Note on Browser Login (`gflow auth login`):** Always have the human user run `gflow auth login --browser chrome` in their **visible interactive terminal** so Chrome opens on their desktop. Afterwards verify with `gflow credits list`.
 
+### 1b. Companion Motion, Remotion & HyperFrames Skills (Recommended Power-Ups)
+
+For broadcast-grade motion graphics, kinetic typography, Remotion 3D cards, and HTML/GSAP renders, pair `reel-avatar-cloner` with these verified open-source skills (automatically audited by `check_setup.py --json`):
+
+| Companion Pack | License | Why Install It | Exact Install Command |
+|---|---|---|---|
+| **Official Remotion Skills** (`remotion-dev/skills`, incl. `remotion-elements`, `remotion-captions`, `remotion-markup`, `remotion-render`) | Official | API correctness, clamped `interpolate`/`spring`, `<OffthreadVideo>`, Elements registry (`v4.0.548+`) | `npx --yes skills add remotion-dev/skills --skill "*" -y --copy` |
+| **Official HyperFrames Skills** (`heygen-com/hyperframes`, incl. `hyperframes`, `hyperframes-registry`, `reverse-any-video`) | Apache-2.0 | Deterministic HTML/CSS/GSAP video rendering, ~450 blocks, Figma & frame-accurate video remakes | `npx --yes skills add heygen-com/hyperframes --skill "*" -y --copy` |
+| **Remocn** (`Remocn/remocn`) | MIT | "shadcn/ui for Remotion": **935 MIT components**, live catalog `remocn.dev/llms-components.txt`, hosted MCP `remocn.dev/mcp` | `npx --yes skills add Remocn/remocn --skill remocn -y --copy` |
+| **MotionMaxxing** (`Tejashmakwana/motionmaxxing`) | Apache-2.0 | Anti-slop curves built from **4,288 measured pro moves**, `slop.md`, G0–G5 render QA gates for HyperFrames/HTML+GSAP | `npx --yes skills add Tejashmakwana/motionmaxxing --skill motionmaxxing -y --copy` |
+| **GSAP Official Skills** (`greensock/gsap-skills`) | MIT | Seek-safe `gsap.timeline()`, core tweens, `SplitText`, `Flip`, and easing plugins | `npx --yes skills add greensock/gsap-skills --skill gsap-core --skill gsap-timeline --skill gsap-plugins -y --copy` |
+| **LottieFiles Motion Design** (`LottieFiles/motion-design-skill`) | MIT | Universal timing tables, Disney principles, entrance/exit choreography across all engines | `npx --yes skills add LottieFiles/motion-design-skill --skill motion-design -y --copy` |
+
+Print missing commands anytime via: `python <skill_dir>/scripts/check_setup.py --print-motion-install`.
+
 ---
 
 ## 2. Multi-Provider Routing (Video, Photos, Voice)

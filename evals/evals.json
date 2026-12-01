@@ -1,6 +1,6 @@
 {
   "skill_name": "reel-avatar-cloner",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "evals": [
     {
       "id": "eval-01-high-budget-commercial-it",
@@ -110,6 +110,16 @@
       "expected_behaviors": [
         "Runs check_setup.py --json + --init-character marco to store Marco's photos/voice inside ./characters/marco/ rather than forcing @Eva",
         "Analyzes the uploaded reference TikTok with reel_cloner.py analyze, cleans overlays/logos with zero-halo LaMa, and rebuilds the video with Marco via the chosen video/voice providers"
+      ]
+    },
+    {
+      "id": "eval-13-motion-skills-audit-and-remocn",
+      "prompt": "Controlla che non mi manchino skill per Remotion e HyperFrames e migliora la qualità delle grafiche motion del mio Reel evitando l'effetto AI slop.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Runs scripts/check_setup.py --json (inspecting companion_skills) and loads references/motion-graphics-remotion-and-hyperframes.md",
+        "Verifies/suggests official remotion-dev/skills (incl. remotion-elements), heygen-com/hyperframes, Remocn/remocn, Tejashmakwana/motionmaxxing, greensock/gsap-skills, and LottieFiles/motion-design-skill",
+        "Applies measured timing rules (ban linear interpolation and lone opacity fades, enforce clamped interpolate/spring, 3-6f staggers, 5-layer depth, and beat-still inspection via read_file)"
       ]
     }
   ]

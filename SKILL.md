@@ -10,11 +10,11 @@ description: >-
   montage (IT or EN). Do not use for pure backend/frontend software engineering unrelated to video, film, visual media,
   or avatar production.
 metadata:
-  version: 5.0.0
+  version: 5.1.0
   license: MIT
 ---
 
-# Reel Avatar Cloner & Universal AI Video Studio (v5.0)
+# Reel Avatar Cloner & Universal AI Video Studio (v5.1)
 
 Portable multi-character, multi-provider AI video studio for **1:1 cloning viral Reels/TikToks** and producing **high-budget AI commercials, talking-head UGC Reels, and motion-graphics spots** with **any custom avatar** (`./characters/<slug>/`) or the built-in **`@Eva` demo cast**.
 
@@ -24,9 +24,10 @@ Portable multi-character, multi-provider AI video studio for **1:1 cloning viral
 
 Whenever starting in a **new workspace**, when the user asks how to use/set up the skill, or when no `.reel-studio-profile.json` exists yet in the workspace:
 
-1. **Audit Dependencies First (Zero Guesswork):**
+1. **Audit Dependencies & Motion Skills First (Zero Guesswork):**
    - Run `python <skill_dir>/scripts/check_setup.py --json` immediately.
    - If required tools (`python >= 3.10`, `ffmpeg`/`ffprobe`, `cv2`/`numpy`/`PIL`) or format-needed runtimes (`node >= 18` for Remotion, `uv`, `yt-dlp`, `onnxruntime` for LaMa cleaning, `rembg` for 3D alpha PIP) are **MISSING**, present the exact OS-matched install commands from [references/onboarding-and-formats.md](./references/onboarding-and-formats.md) (`winget` / `brew` / `apt` / `pip install -r <skill_dir>/requirements.txt`), install/verify what the user approves, and re-run `check_setup.py --json` before proceeding.
+   - Also inspect `companion_skills` in the JSON report: whenever building **Remotion**, **HyperFrames**, or **motion-graphics** scenes (Formats #1/#2/#3/#4), verify/install missing packs from [`references/onboarding-and-formats.md §1b`](./references/onboarding-and-formats.md) (`remotion-dev/skills` incl. `remotion-elements`, `heygen-com/hyperframes`, `Remocn/remocn`, `Tejashmakwana/motionmaxxing`, `greensock/gsap-skills`, `LottieFiles/motion-design-skill`, or run `python <skill_dir>/scripts/check_setup.py --print-motion-install`).
 2. **Connect Video, Photo & Voice Providers:**
    - **Video:** Check `gflow` status/credits (`check_setup.py` probes `gflow credits list`). If not logged in or user prefers another route, ask what they want to use: **Google Flow (`gflow-cli` — recommended free/pro)**, **Gemini API (`GEMINI_API_KEY`)**, **External Web Generators** (Higgsfield/Seedance 2.5, Kling, Runway, Sora via prompt pack), **Own Footage / Screen Recordings**, **Remotion-only (`$0`)**, or an optional **Local GPU** setup.
    - **Photos/Keyframes:** Confirm **Google Flow (`nano-2.1`)**, **Gemini Image API**, external tools (**Midjourney / Flux / Ideogram / ChatGPT Image**), **User's real photos**, or local GPU.
@@ -60,6 +61,7 @@ Whenever starting in a **new workspace**, when the user asks how to use/set up t
 | Reference Bible | Load Immediately When Working On |
 |---|---|
 | [references/onboarding-and-formats.md](./references/onboarding-and-formats.md) | **Phase 0 First-Run Onboarding, Dependency Installers (Win/Mac/Linux), Provider Matrix, Multi-Character Setup & 5 Formats** |
+| [references/motion-graphics-remotion-and-hyperframes.md](./references/motion-graphics-remotion-and-hyperframes.md) | **Remotion (`remotion-elements`, `Remocn`) & HyperFrames (`motion-doctrine`, `cut-the-curve`, `motionmaxxing`, `GSAP`) Anti-Slop Craft & QA** |
 | [references/hollywood-commercial-production-bible.md](./references/hollywood-commercial-production-bible.md) | **Screenwriting, Treatment, Production Design, Costume, Props, Color Script, Ad Strategy** (`4-Part Viral Arc`, `6-axis scorer`) |
 | [references/de-slop-and-photorealism-masterclass.md](./references/de-slop-and-photorealism-masterclass.md) | **Killing "AI Slop", Keyframes, Character/Prop Sheets, FACS Acting, Eye/Hand Symmetry & Dual QA Gates** |
 | [references/shot-director-and-video-engines.md](./references/shot-director-and-video-engines.md) | **Video Prompting, Camera/FOV°, Seedance 2.5, Genjutsu, `gflow` `veo-lite`/`omni-1.2-flash`, Take Triage & Error Fixes** |
@@ -98,7 +100,7 @@ Eval scenarios live in [evals/evals.json](./evals/evals.json).
 
 ## Core Bundled Tooling (`scripts/`)
 
-- `check_setup.py`: **Cross-platform Setup Doctor** (`--json`, `--init-character "<Name>"`, `--save-profile`) checking Python, FFmpeg, Node.js, `uv`, `gflow`, `yt-dlp`, `onnxruntime`, `rembg`, providers & characters.
+- `check_setup.py`: **Cross-platform Setup Doctor** (`--json`, `--print-motion-install`, `--init-character "<Name>"`, `--save-profile`) checking Python, FFmpeg, Node.js, `uv`, `gflow`, `yt-dlp`, `onnxruntime`, `rembg`, providers, companion motion skills & characters.
 - `reel_cloner.py`: `analyze`, `split`, `clean` (`Carve LaMa FP32` + `lama_hybrid`), `caption`, `assemble`, `find-audio`, `swap-hook`.
 - `gflow_batch_ingest.py`: `check`, `trim --adaptive-loudnorm`, `grade --gamma 1.10`, `gen-room-anchor`, `pick-anchor`, `match-audio`, `popout-pip`.
 - `neural_popout_pip.py`: `rembg u2net_human_seg` ONNX -> `VP9 yuva420p` transparent `.webm` for Remotion `<OffthreadVideo transparent />`.
@@ -109,4 +111,4 @@ Eval scenarios live in [evals/evals.json](./evals/evals.json).
 - `gemini_veo_video.py` & `unsloth_h3_video.py`: Gemini API Veo & optional local MiniMax-H3 Ref2VA CLI bridges.
 
 ### Companion Skills Router (When Installed in Workspace)
-Combine smoothly with [`reverse-any-video`](../reverse-any-video/SKILL.md), [`motion-doctrine`](../motion-doctrine/SKILL.md), [`cut-the-curve`](../cut-the-curve/SKILL.md), [`seam-craft`](../seam-craft/SKILL.md), [`oversized-cursor`](../oversized-cursor/SKILL.md), [`captions-overlay`](../captions-overlay/SKILL.md), [`remotion-captions`](../remotion-captions/SKILL.md), [`remotion-markup`](../remotion-markup/SKILL.md), [`ig-reel`](../ig-reel/SKILL.md), [`ig-human`](../ig-human/SKILL.md), and [`tiktok-script`](../tiktok-script/SKILL.md).
+Combine smoothly with [`remotion-elements`](../remotion-elements/SKILL.md), [`remocn`](../remocn/SKILL.md), [`motionmaxxing`](../motionmaxxing/SKILL.md), [`motion-design`](../motion-design/SKILL.md), [`gsap-core`](../gsap-core/SKILL.md), [`gsap-timeline`](../gsap-timeline/SKILL.md), [`gsap-plugins`](../gsap-plugins/SKILL.md), [`reverse-any-video`](../reverse-any-video/SKILL.md), [`motion-doctrine`](../motion-doctrine/SKILL.md), [`cut-the-curve`](../cut-the-curve/SKILL.md), [`seam-craft`](../seam-craft/SKILL.md), [`oversized-cursor`](../oversized-cursor/SKILL.md), [`captions-overlay`](../captions-overlay/SKILL.md), [`remotion-captions`](../remotion-captions/SKILL.md), [`remotion-markup`](../remotion-markup/SKILL.md), [`ig-reel`](../ig-reel/SKILL.md), [`ig-human`](../ig-human/SKILL.md), and [`tiktok-script`](../tiktok-script/SKILL.md).
