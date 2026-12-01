@@ -8,11 +8,24 @@ End-to-end guide for turning **any uploaded reference Reel/TikTok + user customi
 
 Whenever the user sends a reference MP4 and asks to recreate it with `@Eva` (with optional changes like hiding a brand name, updating prices, or producing Instagram + TikTok variants), execute these steps in order:
 
+### Step 0 — Autonomous Viral Outlier Discovery (When Finding a Reference Yourself)
+When the user asks to *find* a winning Reel/Short to clone rather than uploading one, NEVER pick by raw view count or random feed scrolling — rank by **outlier multiplier (`views / channel_median`)**:
+1. **Automated CLI Outlier Scan (`scripts/find_viral_outliers.py`):**
+   ```powershell
+   python .agents/skills/reel-avatar-cloner/scripts/find_viral_outliers.py `
+     --channels @Futurepedia_io @fireship @MattWolfe @GregIsenberg `
+     --min-mult 2.5 --max-dur 45 --keywords "claude,ai,code,agent"
+   ```
+   Pick outliers scoring **`>= 2.5x–18x`** above their own channel median (`25–42s` ideal length for fast 1:1 Remotion rebuilds).
+2. **Dedicated Short-Form Spy & Outlier Databases (Reddit / X / YouTube Creator Stack):**
+   - **Followlly** (TikTok/IG viral outlier score + script/hook breakdown), **Virlo** (niche outlier radar across Shorts/Reels/TikTok), **Hooked.so** & **Eden** (frame-by-frame hook & retention pattern swipe files), **Eventhor** / **1of10** / **Viewstats** (channel-median outlier multipliers), **Kalodata** / **Pipiads** (conversion hooks).
+   - Prioritize formats that map cleanly onto `@Eva`: (a) **Editorial UI + Single-Take VO** (`100%` Remotion + Gemini 3.8 TTS, `$0` Flow credits), OR (b) **Dark-Studio Talking Head + Top UI Cards + 3D Pop-Out PIP** (`resources/eva_studio_navy_anchor.jpg` + `omni-1.2-flash 360p` + `neural_popout_pip.py` + `--mix-profile human-podcast`).
+
 ### Step A — 1:1 Visual Concept & Framing Audit (Before Drafting Any Prompt)
 1. **Generate a 1fps contact sheet of the original video (`sheet_orig.jpg`)** plus tight zoomed crops (`orig_pip_crop.jpg`) of any talking-head PIP overlays.
 2. **Audit every structural element so the remake matches the original concept 1:1:**
-   - **PIP Card Geometry & 3D Pop-Out:** Check whether the original speaker sits inside a rounded bottom PIP card (`y = 1206..1920`) OR whether the top of their head/hair breaks out 3D above the card border (`y = 1070..1206`). When it pops out, ALWAYS use `scripts/gflow_batch_ingest.py popout-pip` (`1036x850` VP9 `yuva420p` `.webm` + Remotion `<OffthreadVideo transparent />`) — never chop the hair flat with CSS `overflow: hidden`.
-   - **Body & Gesture Framing Inside PIP:** Original creators show forehead to chest/hands inside the PIP card. Never crop forehead-to-chin; frame chest-up (`scale_w=720, scale_h=1280, y_offset=42`) so shoulders, matte black t-shirt, thin gold chain, and raised hands are clearly visible.
+   - **PIP Card Geometry & Neural 3D Pop-Out (`neural_popout_pip.py`):** Check whether the original speaker sits inside a rounded bottom PIP card OR whether the top of their head/hair breaks out 3D above the card border. When it pops out — **especially in lit studio sets with LED bars, warm lamps, or bokeh behind the speaker's head** — ALWAYS use **`scripts/neural_popout_pip.py`** (`rembg` `u2net_human_seg` ONNX -> `948×900` VP9 `yuva420p` `.webm` + Remotion `<OffthreadVideo transparent />`). OpenCV GrabCut (`gflow_batch_ingest.py popout-pip`) leaks glowing studio LED bars into the foreground; neural `u2net_human_seg` cuts curly hair with zero background halo. Never chop the hair flat with CSS `overflow: hidden`.
+   - **Chin-Safe Chest-Up Framing Inside PIP (CRITICAL):** Never let the speaker's chin sit flush against or get clipped by the bottom edge of the PIP card (`objectPosition: '50% 24%'` + `scale(1.12)` clips the chin!). In `neural_popout_pip.py`, use **`--crop-y 0.175 --card-top 148`** so `@Eva` is lifted comfortably inside the rounded card — showing her full chin, neck, thin gold chain, black t-shirt shoulders, and top of podcast mic while her high curly bun breaks cleanly in 3D above the amber card border (`y = 148`) with comfortable caption clearance above (`top: 908`).
    - **Transition & Fullscreen Rhythm:** Do **NOT** invent flashy transitions (`WarmFlashTransition` / heavy orange light-leaks) that aren't clean in context, and avoid jarring sub-1s talking-head flashes (`0.5s–0.7s`). Widen short fullscreen speaker cuts cleanly to **`1.1s–2.3s`** while keeping kinetic captions locked to those boundaries.
    - **Original UI Graphics:** Reuse cleaned real B-roll via `temporal_4dof` when panning/handheld phone shots are great, OR rebuild vector UI/terminal/browser cards 1:1 in **Remotion** (`Cards.tsx`, `1080x1920`) so typography stays retina-sharp.
 
@@ -150,23 +163,27 @@ Load [ig-reel/SKILL.md](../../ig-reel/SKILL.md) and [ig-human/SKILL.md](../../ig
 
 ## 4. Reusable Pipeline & Remotion Patterns
 
-### A. True-Alpha 3D Pop-Out PIP (`gflow_batch_ingest.py` + Remotion `OffthreadVideo transparent`)
-Never use a solid rectangular `overflow: hidden` crop when the original Reel has head/hair extending above a rounded card. Instead:
-1. Run `gflow_batch_ingest.py` (`trim` -> `grade` -> `popout-pip`) so each PIP clip becomes a `1036x850` VP9 `.webm` (`-pix_fmt yuva420p -auto-alt-ref 0`) with true alpha transparency around the top of the bun:
+### A. True-Alpha Neural 3D Pop-Out PIP (`neural_popout_pip.py` + Remotion `OffthreadVideo transparent`)
+Never use a solid rectangular `overflow: hidden` crop when the original Reel has head/hair extending above a rounded card, and never use GrabCut over lit studio backgrounds with LED bars/backlights (GrabCut mistakes amber LED bars for hair/skin). Instead:
+1. Run **`scripts/neural_popout_pip.py`** (`rembg` `u2net_human_seg` ONNX, resized to native `320px` input for fast inference -> upscaled feathered alpha mask + rounded card border drawn *under* Eva's popped-out bun -> `948×900` VP9 `yuva420p` `.webm` with `alpha_mode=1`):
    ```powershell
-   python .agents/skills/reel-avatar-cloner/scripts/gflow_batch_ingest.py popout-pip `
-     clip_01_norm.mp4 --start 1.233 --duration 2.333 --y-offset 42 --out speak_ig_01.webm
+   uv run --python 3.12 --with rembg --with onnxruntime --with opencv-python-headless --with pillow --with numpy `
+     python .agents/skills/reel-avatar-cloner/scripts/neural_popout_pip.py `
+     eva_01_clean.mp4 eva_02_clean.mp4 eva_03_clean.mp4 eva_04_ig_clean.mp4 eva_04_tt_clean.mp4 `
+     --out-dir ./public/reel14 --crop-y 0.175 --card-top 148
    ```
-2. Render in Remotion (`SpeakerPipAndFull.tsx`) at `left: 22, top: 1070, width: 1036, height: 850` with `overflow: 'visible'` and:
+   *(For flat plain-wall rooms without LEDs, `gflow_batch_ingest.py popout-pip` remains available as a lightweight zero-ONNX fallback.)*
+2. Render in Remotion (`Reel14EvaStudioOutlier.tsx` / `SpeakerPipAndFull.tsx`) at `left: 66, bottom: 0, width: 948, height: 900` with `overflow: 'visible'` (keeping the companion `.mp4` mounted at `1×1 opacity: 0` purely for lip-synced audio) and:
    ```tsx
    <OffthreadVideo
-     src={staticFile(src)}
+     src={staticFile(pipSrc)}
      muted
-     transparent={src.endsWith('.webm')}
-     style={{width: '100%', height: '100%', objectFit: 'cover'}}
+     transparent
+     style={{width: '100%', height: '100%', objectFit: 'contain'}}
    />
    ```
-   True alpha composites Eva's hair curls directly over `DARK_NAVY`, `CREAM_PAPER` (including SVG grain), and `WHITE` with **0 halo** and **0 background mismatch**.
+   True neural alpha composites Eva's curly bun cleanly above the subtle warm-amber card border over `DARK_NAVY`, `CREAM_PAPER`, and `WHITE` with **0 LED leak**, **0 halo**, and **full chin + neck + shoulders** comfortably inside the card.
+3. **Remotion `remotion.config.ts` H.264 Override Gotcha:** If the workspace `remotion.config.ts` globally sets `codec: 'prores'` / `proresProfile: '4444'` for transparent overlays, CLI `npx remotion render --codec=h264` can fail with a ProRes profile conflict. Render final H.264 deliverables via a tiny Node script (`renderMedia({ codec: 'h264', pixelFormat: 'yuv420p', crf: 17 })`) and then master final audio via `gemini_voice_director.py` (`--mix-profile human-podcast`).
 
 ### B. Piecewise-Linear Audio-First Timeline Sync (`mapEvaFrame`)
 Because calm spoken Italian clauses naturally vary slightly vs English/fast original cuts (`clip_01` ~`1.00x`, `clip_05` ~`1.24x`), **never apply aggressive global `atempo > 1.08`**. Instead:

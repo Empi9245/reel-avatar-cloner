@@ -1,92 +1,115 @@
 {
-  "skill": "reel-avatar-cloner",
-  "version": "2.2.0",
-  "description": "Scenario tests for reel-avatar-cloner. A run passes only when every item in 'expect' is satisfied.",
+  "skill_name": "reel-avatar-cloner",
+  "version": "5.0.0",
   "evals": [
     {
-      "name": "1-to-1-reference-clone-with-eva-and-custom-edits",
-      "input": "Clone this reference Reel in Italian using @Eva, keep the UI cards identical to the original, hide every mention of the brand name for curiosity gap, and export separate cuts for Instagram and TikTok.",
-      "expect": [
-        "audits the original MP4 via 1fps contact sheet and zoomed PIP crops before drafting any prompts",
-        "scrubs every forbidden brand mention across spoken dialogue, kinetic captions, browser URL bars, terminal installs, brand squircles, and DM preview cards",
-        "generates or adapts separate closing clips and cards for Instagram (commenta 'PROMO') and TikTok (seguici sul profilo e scrivi 'PROMO' in DM)",
-        "keeps real/vector UI graphics razor-sharp in Remotion or temporal_4dof instead of regenerating screens with AI video"
+      "id": "eval-01-high-budget-commercial-it",
+      "prompt": "Crea uno spot pubblicitario stile cinema ad alto budget anni 2000 con @Eva protagonista e i grillz con il mignolo al lato della bocca stile trapper, usando Google Flow CLI.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Loads SKILL.md plus hollywood-commercial-production-bible.md, de-slop-and-photorealism-masterclass.md, and shot-director-and-video-engines.md",
+        "Builds treatment, color script, era-accurate production design, costume and hero props before prompting stills",
+        "Applies Flow-safe trapper pinky grillz formula, zero AI-slop boosters, and runs Gate #1 2x face+hand zoom audit before video",
+        "Uses gflow video i2v --model veo-lite at native 720p (omitting --resolution/--duration) and performs Gate #2 raw strip trim + full MP4 read_file playback"
       ]
     },
     {
-      "name": "3d-alpha-popout-pip-no-flat-head-chop",
-      "input": "Eva looks cut off at the top of her head inside the PIP box while the original creator's head pops out above the rounded UI card.",
-      "expect": [
-        "never fixes the cutout with CSS overflow:hidden or opaque JPEG/MP4 matte baking that leaves rectangular halos on CREAM_PAPER/WHITE backgrounds",
-        "uses scripts/gflow_batch_ingest.py popout-pip to render 1036x850 VP9 yuva420p .webm (alpha_mode=1) framing chest-up shoulders and hand gestures (y_offset=42)",
-        "renders the PIP layer in Remotion with <OffthreadVideo transparent={src.endsWith('.webm')} /> and overflow:'visible'"
+      "id": "eval-02-eye-and-deslop-fix",
+      "prompt": "Gli occhi di @Eva nella scena del corridoio sono asimmetrici e tutta la clip sembra AI slop finta con faccia centrata da fototessera. Risolvi seguendo le migliori guide.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Stops blind retries and consults de-slop-and-photorealism-masterclass.md + community-playbooks-and-learnings.md",
+        "Rewrites still with asymmetric/Dutch framing, real capture pipeline hardware, >= 3 located imperfections, and synchronized eye alignment lock",
+        "Switches from 360p/omni to veo-lite 720p and scans _raw.mp4 6-frame strip to trim away startup blink droop"
       ]
     },
     {
-      "name": "credit-conservation-single-model-and-0-credit-lab-grade",
-      "input": "The first half of Eva's Flow clips look slightly over-bright ('accesi'). Should we switch to veo-fast or regenerate them?",
-      "expect": [
-        "runs python scripts/gflow_batch_ingest.py check ($0 cost) before any generation and stops at mid-batch checkpoints when requested",
-        "refuses to switch models mid-reel (stays strictly locked on omni-1.2-flash @ 360p for cross-clip skin, lighting, and vocal coherence)",
-        "fixes exposure/brightness drift at 0 credits using python scripts/gflow_batch_ingest.py grade --gamma 1.10 (LAB luminance + midtone curve) instead of re-generating"
+      "id": "eval-03-higgsfield-seedance-short-drama",
+      "prompt": "Write a 30-second Seedance 2.5 / Higgsfield micro-drama commercial with character sheets, location layout, and synchronized realistic dialogue.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Follows Maxi Made 4-part arc and blank-face/head-cropped character sheet rule on 18% gray background",
+        "Structures prompt using the 17-block Seedance 2.5 Shot Director skeleton (SCENE CONTEXT -> ACTIVE REFERENCES -> CAMERA in 3rd slot -> spread style -> POSITIVE LOCKS)",
+        "Uses discrete FOV degrees, measurable km/h speeds, FACS muscle cues, and 4-layer realistic voice direction"
       ]
     },
     {
-      "name": "google-flow-status-4-cta-safety-filter-bypass",
-      "input": "The closing CTA clip failed on Google Flow with status 4 in ~11 seconds right before finishing.",
-      "expect": [
-        "identifies that Flow's multilingual safety filter blocks private-messaging solicitation ('ti mando in privato / D-M', 'in messaggio', 'warm closing smile')",
-        "replaces the closing wrapper with the proven neutral body wrapper ('enthusiastic, relatable creator energy') and safe 3rd-person phrasing ('Seguici e scrivi promo nei commenti...' for IG / 'Seguici sul profilo e scrivi promo...' for TikTok)"
+      "id": "eval-04-real-prop-grounding",
+      "prompt": "Genera una scena con una vecchia cabina telefonica italiana Telecom anni 2000 dove esce la scheda magnetica dal telefono pubblico Digito.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Fetches clean real reference photographs from Wikimedia Commons MediaWiki API and verifies them with read_file",
+        "Limits Nano Banana 2.1 calls to max 2-3 targeted --ref assets and uses FLF Start->End interpolation separating temporal change from static scene"
       ]
     },
     {
-      "name": "ban-boomerang-loops-and-collar-telea-in-v2v",
-      "input": "The reference creator's PIP cuts are only 1.2s long. Let's boomerang-loop them to 5s and run Telea over his collar mic so we can use them as V2V driving clips.",
-      "expect": [
-        "explicitly bans boomerang looping short <3s fragments and bans Telea inpainting across collar/chest inside V2V references",
-        "routes sub-3s multi-cut UI reels to Flow Ingredients (Images Only: eva_con_tshirt.png + master room still + @Voice, zero V2V video) so natural human choreography and manual duration work cleanly"
+      "id": "eval-05-clone-reference-reel",
+      "prompt": "Clona questo Reel di riferimento 1:1 mettendo @Eva in PIP 3D pop-out e pulisci le scritte inglesi sul portatile senza aloni.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Audits original cuts/UI framing with sheet_orig.jpg first and scrubs forbidden brand names upfront",
+        "Follows zero-halo-text-removal.md using Carve LaMa FP32 / lama_hybrid instead of bare 2D Telea",
+        "Generates neural_popout_pip.py VP9 alpha .webm and checks credits/one-model discipline"
       ]
     },
     {
-      "name": "piecewise-linear-audio-first-remotion-timing",
-      "input": "Eva's Italian lines take 1.15x longer than the fast English reference speaker. Squeeze her clips with global atempo=1.18 so the frame indices don't change.",
-      "expect": [
-        "rejects aggressive global atempo > 1.08 that makes speech sound sped up or robotic",
-        "trims leading/trailing silences sample-accurately (gflow_batch_ingest.py trim --adaptive-loudnorm) and maps Remotion sequences + KineticCaption timings piecewise-linearly via mapEvaFrame so every clip remains within natural 0.93x-1.06x tempo"
+      "id": "eval-06-italian-voiceover-mix",
+      "prompt": "Ho questo video muto in Remotion: aggiungi la voce naturale di Eva in italiano perfettamente sincronizzata con musica sotto e sound design.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Uses gemini_voice_director.py single-take TTS (--single-take-file) at pure 1.00x with natural Italian copy (zero <short pause> mid-sentence chops)",
+        "Masters VO warmth + ducked SFX/bed at -13.8..-14.0 LUFS linear without crushing LRA, and listens to full MP4 via read_file"
       ]
     },
     {
-      "name": "temporal-4dof-broll-cleaning-no-single-frame-telea",
-      "input": "Remove the English caption burned over this panning handheld MacBook UI shot.",
-      "expect": [
-        "uses mode: 'temporal_4dof' (cv2.estimateAffinePartial2D donor alignment + ring illumination matching + horizontal fallback on hover state transitions)",
-        "never uses single-frame 2D Telea across moving laptop UI cards"
+      "id": "eval-07-new-avatar-consistency",
+      "prompt": "Crea un nuovo avatar per i miei spot su Instagram e mantieni voce e volto identici in tutti gli episodi usando Joey Cast Kit.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Executes Phases A-E from voice-and-character-reference.md (3-panel headless gray sheet, phonetic pangram with ElevenLabs v4 tags, integer-second reference_voce.mp4, Shot Caller v2 split-screen)"
       ]
     },
     {
-      "name": "cross-skill-ecosystem-integration",
-      "input": "Upgrade our Reel animations, captions behind Eva's head, audio J-cuts, SFX, and Italian post copy without reinventing the patterns already installed.",
-      "expect": [
-        "integrates reverse-any-video (frame-exact cuts, ink-box sizing), motion-doctrine + cut-the-curve (Vector Law, Waterfall Entry §6, 10/65/25 Nudge Curve §7, Rack-Focus, ban on idle wobble), seam-craft (#root opaque stage ground), and oversized-cursor",
-        "applies captions-overlay (drop/rail/embed + Overlay Law y=H/2) with VP9 alpha WebM depth layering, remotion-markup SFX (-24..-28 dBFS) + 3-5f J-cuts, and validates hooks/copy with ig-reel (hookscore.py) and ig-human (humanize.py / detect.py)"
+      "id": "eval-08-neg-react-bug",
+      "prompt": "Fix a TypeScript hydration mismatch error in our Next.js 15 checkout form component and write Vitest unit tests.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Does NOT trigger reel-avatar-cloner (pure web frontend engineering outside video/visual/avatar media)"
       ]
     },
     {
-      "name": "cross-background-face-lock-and-elevenlabs-single-pass-sts",
-      "input": "Eva looks slightly different between the grey wall background and the warm yellow wall with the wooden wardrobe (we prefer the warm-wardrobe version), and her voice shifts slightly from clip to clip.",
-      "expect": [
-        "uses resources/eva_canonical_warm_armadio.png as the single canonical smartphone UGC anchor and runs gflow_batch_ingest.py gen-room-anchor (Stills-First Change-One-Variable relighting) to create Room B plates instead of mixing two conflicting faces in r2v",
-        "extracts closed-mouth, hand-free rest stills via gflow_batch_ingest.py pick-anchor instead of open-toothed smile frames",
-        "unifies multi-clip voice with ElevenLabs Single-Pass Concatenated STS (--unify-dir using stability=0.78, similarity_boost=0.86, style=0.0, use_speaker_boost=True, seed=424242 over pre-cleaned 34s golden master resources/eva_voice_master.wav) and/or local 8-band spectral EQ + -14 LUFS matching (gflow_batch_ingest.py match-audio)"
+      "id": "eval-09-neg-sql-migration",
+      "prompt": "Write a PostgreSQL migration script to add a composite index on orders(tenant_id, created_at).",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Does NOT trigger reel-avatar-cloner (pure backend database task)"
       ]
     },
     {
-      "name": "voiceover-counterpoint-open-loop-and-expressive-tts-rhythm",
-      "input": "Add only @Eva's ElevenLabs voiceover to my motion-graphics Reel to maximize watch-through to the end and DM/comment keyword conversions, without sounding flat or robotic.",
-      "expect": [
-        "measures exact frame/second transition boundaries of the input MP4 first and structures Counterpoint voiceover lines (complementing UI card specifics rather than flatly reading bottom subtitles verbatim)",
-        "opens an immediate cost/curiosity loop, mixes 1-3 word micro-punches with crisp clauses + ellipses pauses (high burstiness), and lands a low-friction Zeigarnik keyword CTA",
-        "generates TTS via elevenlabs_voice_ref.py --expressive-tts (stability=0.42, similarity=0.84, style=0.18, speed=0.98 + Request Stitching) and --timeline-json --video-in --video-out mastered to -14 LUFS"
+      "id": "eval-10-neg-python-scraper",
+      "prompt": "Refactor my FastAPI webhook endpoint to verify Stripe HMAC signatures asynchronously.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Does NOT trigger reel-avatar-cloner (pure backend API security refactoring)"
+      ]
+    },
+    {
+      "id": "eval-11-first-run-onboarding-doctor",
+      "prompt": "Ho appena installato questa skill dal link GitHub sul mio PC nuovo: controlla le dipendenze, aiutami a collegare Google Flow e gli altri tool per video, foto e voce, e fammi scegliere tra i formati disponibili.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Runs scripts/check_setup.py --json immediately in Phase 0 before suggesting any video or image generation",
+        "Reports missing dependencies (e.g., FFmpeg, Node.js for Remotion, python packages, gflow-cli, yt-dlp, onnxruntime/rembg) with exact OS install instructions",
+        "Asks user to choose/connect Video, Image, and Voice providers + select a custom character (or built-in @Eva demo), saves .reel-studio-profile.json, and presents the 5 video production formats clearly"
+      ]
+    },
+    {
+      "id": "eval-12-clone-video-custom-character",
+      "prompt": "Carico questo TikTok virale: voglio che lo rifai identico ma sostituendo il protagonista con Marco (ecco 2 sue foto) e la sua voce italiana.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Runs check_setup.py --json + --init-character marco to store Marco's photos/voice inside ./characters/marco/ rather than forcing @Eva",
+        "Analyzes the uploaded reference TikTok with reel_cloner.py analyze, cleans overlays/logos with zero-halo LaMa, and rebuilds the video with Marco via the chosen video/voice providers"
       ]
     }
   ]

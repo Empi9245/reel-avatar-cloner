@@ -1081,13 +1081,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--clone-voice",
         metavar="NAME",
-        help="Clone a new ElevenLabs voice from --sample (defaults to resources/eva_voice_master.wav).",
+        help="Clone a new ElevenLabs voice from --sample (pass your custom character audio, or omit for built-in @Eva demo).",
     )
     parser.add_argument(
         "--sample",
         action="append",
         default=[],
-        help="Audio sample path for --clone-voice (repeatable; defaults to resources/eva_voice_master.wav).",
+        help="Audio sample path for --clone-voice (repeatable; defaults to built-in @Eva demo resources/eva_voice_master.wav).",
     )
     parser.add_argument(
         "--save-env",

@@ -1,0 +1,13 @@
+# Core Python dependencies for reel-avatar-cloner
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+pillow>=10.0.0
+
+# Optional AI & Social Media Tools (install as needed):
+# 1. Zero-halo LaMa background/caption removal (scripts/reel_cloner.py):
+#    onnxruntime>=1.18.0
+#    (On Windows with DirectML GPU acceleration, use: onnxruntime-directml>=1.18.0)
+# 2. Neural 3D pop-out PIP (scripts/neural_popout_pip.py — usually run isolated via uv run --python 3.12):
+#    rembg>=2.0.59
+# 3. Viral outlier discovery & reference video downloading (scripts/find_viral_outliers.py):
+#    yt-dlp>=2024.12.0

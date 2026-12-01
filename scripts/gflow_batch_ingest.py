@@ -1,4 +1,4 @@
-"""Project-agnostic Google Flow & @Eva post-production utility for reel-avatar-cloner.
+"""Project-agnostic Google Flow & multi-character post-production utility for reel-avatar-cloner.
 
 Subcommands:
   check            Verify gflow-cli auth session and Google Flow credits balance ($0 cost)
@@ -872,7 +872,7 @@ def main() -> int:
         "input",
         nargs="?",
         default=str(DEFAULT_CANONICAL_ANCHOR),
-        help="Canonical avatar portrait PNG (defaults to resources/eva_canonical_warm_armadio.png)",
+        help="Canonical avatar portrait PNG (pass your custom character photo, or omit to use the built-in @Eva demo anchor)",
     )
     p_room.add_argument("--out", required=True, help="Output room-locked PNG anchor path")
     p_room.add_argument("--room-preset", choices=["grey-plaster", "warm-cream", "modern-office"], default="grey-plaster")

@@ -96,59 +96,68 @@ Works across **Google Flow (`Omni 1.2 Flash` / Veo)**, **MiniMax-H3 (`Ref2VA` / 
 ### Direct Automation: Subscription Credits (`gflow-cli`) vs Official Gemini API (`GEMINI_API_KEY`)
 1. **Using Your Existing Google AI Pro / Ultra / Flow Subscription ($0 Extra Deposit — Recommended):**
    - **Why Gemini API asks for money even with Google AI Pro/Ultra:** Google AI Pro ($10/mo developer credit) and Ultra ($40–$100/mo developer credit) include monthly Google Developer Program credits, **but Google AI Studio requires an initial $5 USD prepaid Cloud Billing deposit** to activate API keys.
-   - **Your Google Flow web credits (`labs.google/fx/tools/flow`) require $0 extra deposit.** To automate Flow cleanly from the terminal without the slow visual browser agent, install and use **`gflow-cli`** (`uv tool install gflow-cli` — verified installed `0.101.2` at `C:\Users\empi0\.local\bin\gflow.exe`):
+   - **Your Google Flow web credits (`labs.google/fx/tools/flow`) require $0 extra deposit.** To automate Flow cleanly from the terminal without a visual browser agent, install and use **`gflow-cli`** (`uv tool install gflow-cli` — installs to `~/.local/bin/gflow`):
      ```powershell
-     # One-time login in a real Chrome window on the user's visible Windows desktop:
-     # Note: terminal tool shells may run in an isolated desktop (`exebox`), so for the very first login have the user run via Win+R:
-     C:\Users\empi0\.local\bin\gflow.exe auth login --browser chrome
+     # One-time login in a real Chrome window on your visible desktop:
+     gflow auth login --browser chrome
 
-     # Pre-flight session & balance check ($0 cost — note command is `credits user`, not bare `credits`)
+     # Pre-flight session & balance check ($0 cost)
      gflow auth status
-     gflow credits user
+     gflow credits list
 
      # Strict Single-Model Rule: pin ONE model & lowest credit tier (--model omni-1.2-flash --resolution 360p, ~5 credits/clip)
      # Never auto-fallback to veo-fast mid-video (breaks visual/voice coherence). Rejected status-4 runs spend 0 credits.
-     gflow video r2v "<PROMPT>" `
-       --ref "freebuff-export/11-eva-vibe-coding/eva_con_tshirt.png" `
-       --ref "freebuff-export/11-eva-vibe-coding/master_muro_grigio.png" `
-       --model omni-1.2-flash --aspect 9:16 --duration 5 --resolution 360p --count 1 `
-       --out-file "freebuff-export/11-eva-vibe-coding/eva_clips/eva_02.mp4"
+     gflow video r2v "<PROMPT>" \
+       --ref "resources/eva_con_tshirt.png" \
+       --ref "work/anchor_grey.png" \
+       --model omni-1.2-flash --aspect 9:16 --duration 5 --resolution 360p --count 1 \
+       --out-file "work/clips/avatar_02.mp4"
 
      # Reusable skill post-production toolkit (trim silence, fix over-bright Flow clips with gamma=1.10 at 0 credits, build true-alpha 3D pop-out PIP):
-     python .agents/skills/reel-avatar-cloner/scripts/gflow_batch_ingest.py check
-     python .agents/skills/reel-avatar-cloner/scripts/gflow_batch_ingest.py trim raw.mp4 --out trimmed.mp4
-     python .agents/skills/reel-avatar-cloner/scripts/gflow_batch_ingest.py grade trimmed.mp4 --out graded.mp4 --room light-wall
-     python .agents/skills/reel-avatar-cloner/scripts/gflow_batch_ingest.py popout-pip graded.mp4 --out pip.webm
+     python scripts/gflow_batch_ingest.py check
+     python scripts/gflow_batch_ingest.py trim raw.mp4 --out trimmed.mp4
+     python scripts/gflow_batch_ingest.py grade trimmed.mp4 --out graded.mp4 --room light-wall
+     python scripts/gflow_batch_ingest.py popout-pip graded.mp4 --out pip.webm
      ```
-   - *(Note: `gflow` also includes an MCP server via `gflow mcp setup` / `gflow mcp run stdio`, plus alternative bridges `kodelyx/flow-agent` and `TMSSS05/google-flow-browser-mcp`. For Reel 11, run `python freebuff-export/11-eva-vibe-coding/run_gflow_reel11.py`.)*
+   - *(Note: `gflow` also includes an MCP server via `gflow mcp setup` / `gflow mcp run stdio`, plus alternative bridges `kodelyx/flow-agent` and `TMSSS05/google-flow-browser-mcp`.)*
 
 2. **Official Gemini API `Gemini Omni 1.2 Flash` (`gemini-omni-1.2-flash` via `GEMINI_API_KEY`):** Installed via the **`Gemini API`** plugin (`gemini-omni-flash-api` skill + `google-genai >= 2.30.1` Interactions API, or `gemini-api video -m gemini-omni-1.2-flash`), using **`GEMINI_API_KEY`** (requires AI Studio billing + monthly Developer Program credits if claimed):
-  - Supports `--first-frame` (`master_muro_grigio.png` / `master_armadio.png`), `--image` (`eva_con_tshirt.png`, up to 6 reference images), `--aspect-ratio 9:16`, `--resolution` (`360p` / `720p` / `1080p` / `4k`), `--duration 3..15`, and **`--batch jobs.json --concurrency 3`** for parallel multi-clip generation!
+  - Supports `--first-frame` (`anchor.png`), `--image` (`avatar_portrait.png`, up to 6 reference images), `--aspect-ratio 9:16`, `--resolution` (`360p` / `720p` / `1080p` / `4k`), `--duration 3..15`, and **`--batch jobs.json --concurrency 3`** for parallel multi-clip generation!
   - **EEA / UK / Switzerland note:** Uploading *videos* (`--video-reference` / `--video`) via the Omni Flash API is restricted in the EEA/CH/UK, **whereas `--first-frame` + `--image` (our Star Topology PNG workflow) uses images only** and avoids video uploads completely.
-  - **Command example:**
+  - **Command example (via Gemini API plugin):**
     ```bash
-    python "C:\Users\empi0\.gemini\config\plugins\gemini-api\skills\gemini-omni-flash-api\scripts\video\generate_video.py" ^
-      "Use the first image as the starting frame and keep the exact woman shown in the second image..." ^
-      --first-frame "freebuff-export/11-eva-vibe-coding/master_muro_grigio.png" ^
-      --image "freebuff-export/11-eva-vibe-coding/eva_con_tshirt.png" ^
-      --aspect-ratio 9:16 --resolution 720p --duration 5 ^
-      --output "freebuff-export/11-eva-vibe-coding/eva_clips/eva_02.mp4"
+    python <gemini-api-plugin>/skills/gemini-omni-flash-api/scripts/video/generate_video.py \
+      "Use the first image as the starting frame and keep the exact person shown in the second image..." \
+      --first-frame "work/anchor_grey.png" \
+      --image "characters/my-avatar/photos/front.png" \
+      --aspect-ratio 9:16 --resolution 720p --duration 5 \
+      --output "work/clips/avatar_02.mp4"
     ```
-- **Official Gemini API `Veo` fallback (`scripts/gemini_veo_video.py`):** Calls `veo-3.0-generate-preview` / `veo-2.0-generate-001` via `predictLongRunning` using `GEMINI_API_KEY` (`python .agents/skills/reel-avatar-cloner/scripts/gemini_veo_video.py --check-env`).
+- **Official Gemini API `Veo` fallback (`scripts/gemini_veo_video.py`):** Calls `veo-3.0-generate-preview` / `veo-2.0-generate-001` via `predictLongRunning` using `GEMINI_API_KEY` (`python scripts/gemini_veo_video.py --check-env`).
 
 ---
 
-## 4. Local Generation on PC: Unsloth Studio + `MiniMax-H3 Ref2VA`
+## 4. Optional Local GPU Generation: Unsloth Studio / `sd-cli` (Offline Example)
 
-This workstation has **Unsloth Studio** + **`sd-cli.exe`** (`stable-diffusion.cpp`) + complete **`unsloth/MiniMax-H3-GGUF`** multimodal audio-video weights installed locally on `D:\AI\hf\hub\`:
+If your machine is configured with an **offline Local AI Stack** (e.g., **Unsloth Studio** / `stable-diffusion.cpp` `sd-cli` with GGUF models cached via `UNSLOTH_HF_HUB` or `HF_HUB_CACHE`), you can run image, video, and voice generations completely locally with zero cloud quota:
 
-- **Verified Installed Components:**
-  - `minimax_h3_ref2va_pruned-Q3_K.gguf` (`8.12 GiB` — Ref2VA multimodal denoiser)
-  - `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` (`16.97 GiB` — Qwen3-VL multimodal text/image/audio conditioner)
-  - `minimax_h3_video_vae_fp16.safetensors` (`4.85 GiB`)
-  - `minimax_h3_audio_vae_fp32.safetensors` (`0.56 GiB`)
-  - `C:\Users\empi0\.unsloth\stable-diffusion.cpp\sd-cli.exe`
-  - Master Italian voice reference: `resources/eva_voice_master.wav` (`5.2s` extracted from `eva_01.mp4`)
+> **Local GPU Hardware Concurrency Rule (e.g. 8 GB VRAM GPUs):**
+> 1. **Run ONLY ONE heavy generation (photo or video) at a time** — never in parallel — to avoid VRAM OOM/swap.
+> 2. **Image priority:** Use **Google Flow** first for cloud images when online; keep local `Z-Image-Turbo` / `FLUX.3 Klein` as offline/filter-free alternatives.
+
+### Example Local Profile Matrix (`Unsloth Studio` / `sd-cli`)
+| Task | Local Profile / Model | Typical Timing (8 GB VRAM) | Audio |
+|---|---|---|---|
+| **Fast Photo (Offline Backup)** | `Z-Image-Turbo Q5_K_M` | ~1–3 min | — |
+| **Multi-Ref Photo / Editing** | `FLUX.3 Klein Q5_K_M` (`DiffusionBackend`) | ~15 min | — |
+| **Top Video + Audio from 1–2 Photos** | `HyperFlow-H3-Flash FL2VA 14B` | ~22–34 min | Yes (stereo) |
+| **31B Video + Audio with Multi-References** | `MiniMax-H3 Ref2VA 31B` (`17k+5` frames) | ~50 min | Yes (stereo) |
+| **High-Quality I2V (Silent)** | `Wan 2.2 I2V A14B LightX2V` | ~16–24 min | No |
+| **Fast Draft / B-Roll (Silent)** | `Wan 2.2 TI2V 5B` | ~5 min | No |
+| **Realistic Italian Voice 48 kHz** | `VoxCPM2 Q8_0` (Design or Clone) / `Qwen3-TTS 1.7B` | ~6 s | Yes |
+
+### Direct `unsloth_h3_video.py` Reference (`MiniMax-H3 Ref2VA`)
+For custom `--ref-audio` + `--ref-image` Ref2VA calls directly via `sd-cli` (`minimax_h3_ref2va_pruned-Q3_K.gguf` + `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` inside `UNSLOTH_HF_HUB` or `HF_HUB_CACHE`):
 
 ### How `MiniMax-H3 Ref2VA` Solves Consistency Locally
 - **Inputs supported simultaneously:** Up to **9 reference images** (`--ref-image`), **3 reference audio tracks** (`--ref-audio`), and **3 reference videos** (`--ref-video`).

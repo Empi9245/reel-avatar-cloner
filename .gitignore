@@ -1,4 +1,8 @@
 .env
+.reel-studio-profile.json
+characters/
+work/
+tmp/
 __pycache__/
 *.pyc
 *.pyo

@@ -1,42 +1,84 @@
-# Reel Avatar Cloner (`@Eva` Edition)
+# Reel Avatar Cloner (`v5.0.0`) — Universal AI Video & Avatar Studio
 
-An opinionated, production-hardened agent skill for **1:1 cloning viral Reels/TikToks** and generating **lifelike spoken AI avatar videos** with consistent identity (`@Eva` or custom avatars), natural human acting, pixel-sharp UI cards in Remotion, credit-safe Google Flow (`omni-1.2-flash`) workflows, and dual **Instagram + TikTok** deliverables.
+An open-source, production-tested AI agent skill for **cloning viral Reels/TikToks 1:1 with any custom character** and directing **high-budget AI commercials, UGC creator Reels, motion-graphics demos, and custom avatar Cast Kits** — across Windows, macOS, and Linux.
 
-Built to pair seamlessly with specialized companion agent skills (`reverse-any-video`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `oversized-cursor`, `captions-overlay`, `remotion-markup`, `remotion-captions`, `media-use`, `ig-reel`, `ig-human`) without reinventing motion, matting, or copywriting primitives.
-
----
-
-## Key Capabilities
-
-- **1:1 Concept & Framing Audit:** Keeps original visual grammar intact—including **true-alpha VP9 `.webm` (`yuva420p`) 3D head/hair pop-out above rounded PIP cards** (`gflow_batch_ingest.py popout-pip` + Remotion `<OffthreadVideo transparent />`), full chest/shoulders/hand-gesture framing, and widened fullscreen beats (`1.1s–2.3s`) without synthetic orange flash leaks.
-- **Credit-Safe Single-Model Flow Pipeline:** Pre-flight credit check (`$0`), strict single-model coherence (`omni-1.2-flash @ 360p`), **Single-Face Multi-Room Relighting** (`gen-room-anchor` on `@Eva`'s preferred canonical anchor `eva_canonical_warm_armadio.png` + `pick-anchor`), mid-batch checkpoints, and **0-credit LAB luminance + `gamma=1.10` recovery** for bright clips.
-- **Anti-AI UGC Acting & Realism Direction:** 5-block smartphone UGC + `MCSLA` (`< 200` words) prompt architecture (15% bun headroom, pores/peach fuzz, asymmetrical window daylight, axial forward lean, spatial upward eye-glances toward top cards, varied female hand choreography per cut, dry close-mic voice lock).
-- **4-Stage Broadcast Voice Lock & Audio-First Sync:** `34s` multi-inflection Golden Master (`--build-golden-sample`), Pre-STS de-rooming + **Single-Pass Concatenated ElevenLabs STS** (`stability=0.78, similarity=0.86, style=0.0, use_speaker_boost=True, seed=424242`), 8-band spectral EQ + 2.5:1 compression + 2-pass linear `-14 LUFS` matching (`match-audio`), EBU R128 adaptive silence trimming (`trim --adaptive-loudnorm`), natural `0.93x–1.06x` `mapEvaFrame` sync, `3–5f` audio J-cuts, and `-24..-28 dBFS` micro-SFX layering.
-- **4-DOF Temporal Screen Reconstruction (`reel_cloner.py`):** Removes burned-in English captions from panning laptop/phone B-roll using `cv2.estimateAffinePartial2D` donor alignment + ring illumination matching with zero Voronoi smudges.
-- **5-Phase Voice Consistency & Character Sheets (`Cast Kit v1` / `Voice Sheet v1` / `Shot Caller v2`):** Reusable pipelines for onboarding new avatars or unifying vocal timbre across rooms with ElevenLabs `eleven_v4` / `eleven_multilingual_sts_v2`.
-- **Platform-Split Funnel & Brand Redaction:** Dedicated Instagram (`commenta "PROMO"` LinkDM flow) and TikTok (`seguici sul profilo e scrivi "PROMO" in DM`) cuts, curiosity-gap brand redaction, and safe phrasing calibrated against Google Flow's multilingual safety filter.
+Includes a **zero-dependency Setup Doctor** (`scripts/check_setup.py`) that automatically checks tools (FFmpeg, Node.js for Remotion, Python packages, Google Flow `gflow-cli`, Gemini API, `yt-dlp`), guides missing installations, lets the user pick their **Video / Photo / Voice providers** + **Custom Character** (or test immediately with the bundled **`@Eva` demo cast**), and presents **5 ready-to-run video production formats**.
 
 ---
 
-## Installation
+## What It Can Make (5 Production Formats)
 
-### Option 1 — Clone directly into your workspace `.agents/skills/` or `.claude/skills/`
+| # | Format | Ideal For | Highlights |
+|---|---|---|---|
+| **1** | **1:1 Viral Video Cloner** | *"Upload / send me a reference video and rebuild it identically with my character!"* | Frame-exact cut analysis (`analyze`), identity-matched character replacement, zero-halo `LaMa FP32` text/logo cleaning, Italian caption/VO adaptation & native TikTok audio cues |
+| **2** | **High-Budget Cinema Commercial / Trap-Style Spot** | Multi-scene ads, dramatic hooks & micro-dramas (`20–30s`) | Treatment & color script, Wikimedia-grounded real props, FACS muscle acting, velocity-matched zoom seams, seamless loop closer & `-13.8 LUFS` linear VO+SFX mix |
+| **3** | **Talking-Head UGC / Creator Tech Reel** | Smartphone-style creator commentary + animated cards | Remotion `<OffthreadVideo transparent />` 3D alpha pop-out PIP (`VP9`), 5-block anti-AI acting, close-mic voice warmth (`human-podcast`) |
+| **4** | **Voiceover-Only Motion Graphics / Screen Demo** | Software launches, app walkthroughs & `$0` AI video-credit promos | Natural `1.00x` Italian single-take storytelling (`gemini-3.8-flash-tts`), sculpted UI SFX, kinetic captions & Remotion renders |
+| **5** | **New Avatar & Voice Cast Kit Studio** | Creating a permanent digital creator or onboarding a real colleague/client | Builds `./characters/<name>/` from 1–3 photos (or generates a fresh 3-panel headless turnaround sheet) + persistent custom voice |
+
+---
+
+## Quickstart for Colleagues & Team Members (3 Steps)
+
+### 1. Install the Skill into Your AI Coding Agent
+
+Compatible with **Antigravity**, **Claude Code**, **Codex**, **Cursor**, **Windsurf**, and **Gemini CLI**:
+
+- **Option A — Skills CLI (Recommended):**
+  ```bash
+  npx skills add Empi9245/reel-avatar-cloner
+  ```
+- **Option B — Direct Git Clone into Your Project Workspace:**
+  ```bash
+  # For Antigravity / universal .agents discovery:
+  git clone https://github.com/Empi9245/reel-avatar-cloner.git .agents/skills/reel-avatar-cloner
+
+  # Or for Claude Code (.claude/skills):
+  git clone https://github.com/Empi9245/reel-avatar-cloner.git .claude/skills/reel-avatar-cloner
+  ```
+
+### 2. Paste This First Prompt to Your AI
+
+Once installed, open your project folder with your AI assistant and send this message (in Italian or English):
+
+> *"Usa la skill `reel-avatar-cloner`: controlla prima tutte le dipendenze del mio PC (`check_setup.py`), aiutami a installare quello che manca, colleghiamo o scegliamo i tool per video, foto e voce, fammi impostare il mio personaggio (o la demo @Eva) e poi mostrami i 5 formati video tra cui scegliere."*
+
+The agent will automatically run `scripts/check_setup.py --json`, guide you through installing anything missing, connect your preferred providers, configure your character in `./characters/<name>/` (or use the bundled `@Eva` demo), and let you pick a format!
+
+### 3. Optional Pre-Install Check (Manual Terminal Run)
+
+If you want to inspect your machine yourself before starting:
 
 ```bash
-git clone https://github.com/Empi9245/reel-avatar-cloner.git .agents/skills/reel-avatar-cloner
+python .agents/skills/reel-avatar-cloner/scripts/check_setup.py
+pip install -r .agents/skills/reel-avatar-cloner/requirements.txt
+cp .agents/skills/reel-avatar-cloner/.env.example .env
 ```
 
-*(For Claude Code users who read `.claude/skills/`:)*
+---
 
-```bash
-git clone https://github.com/Empi9245/reel-avatar-cloner.git .claude/skills/reel-avatar-cloner
-```
+## Dependencies & Supported Providers
 
-### Option 2 — Skills CLI (`npx skills`)
+| Category | Options & Notes | Required? |
+|---|---|---|
+| **Runtime Core** | **Python 3.10+**, **FFmpeg + FFprobe**, `opencv-python-headless`, `numpy`, `pillow` (`requirements.txt`) | **Yes** |
+| **Remotion Engine** | **Node.js 18+ + npm** (needed for Formats #1/#3/#4 Remotion renders & 3D pop-out PIP compositions) | For Remotion formats |
+| **Neural Helpers** | `uv` + `rembg` (auto-isolated Python 3.12 3D alpha masking), `onnxruntime` (zero-halo LaMa text removal), `yt-dlp` (reference downloads & outlier mining) | Optional per feature |
+| **Video Providers** | **Google Flow CLI** (`uv tool install gflow-cli` + `gflow auth login --browser chrome`, uses Flow web credits at `$0` extra API cost), **Gemini API** (`GEMINI_API_KEY`), **Higgsfield / Seedance 2.5 / Kling / Runway / Sora** (prompt packs + import), **Your own footage / screen captures**, or optional **Local GPU** (`unsloth_h3_video.py`) | Pick 1+ |
+| **Photo Providers** | **Google Flow (`nano-2.1`)**, **Gemini Image API**, **Midjourney / Flux / Ideogram / ChatGPT Image**, **Your own photos**, or optional **Local GPU** | Pick 1+ |
+| **Voice Providers** | **Gemini 3.8 Flash TTS** (free-tier API key from [Google AI Studio](https://aistudio.google.com/apikey)), **ElevenLabs** (optional Starter+ for IVC/STS), **Your own recorded WAV/MP3**, **Mute (`-an`) for native TikTok sound**, or optional **Local TTS** | Pick 1+ |
 
-```bash
-npx skills add Empi9245/reel-avatar-cloner
-```
+---
+
+## Using Your Own Character vs. Built-In `@Eva` Demo
+
+- **Your Custom Character (Recommended for Production):**
+  ```bash
+  python scripts/check_setup.py --init-character "Marco"
+  ```
+  Drop **1–3 clear photos** into `characters/marco/photos/` and (optionally) a clean 10–30s voice sample into `characters/marco/voice/`.
+- **Built-In Demo (`@Eva`):**
+  Ready out of the box inside `resources/` (`eva_canonical_warm_armadio.png`, `eva_studio_navy_anchor.jpg`, `eva_con_tshirt.png`, `eva_front_single.png`, `eva_turnaround_1.jpg`, `eva_voice_master.wav`) so any new user can run test shots on Day 1 without uploading personal photos.
 
 ---
 
@@ -44,33 +86,49 @@ npx skills add Empi9245/reel-avatar-cloner
 
 ```text
 reel-avatar-cloner/
-├── SKILL.md                                     # Core agent instructions, 6-step workflow & skill router
-├── README.md                                    # Overview & installation guide
+├── SKILL.md                                     # Core agent instructions (Phase 0 onboarding, 8-stage pipeline & router)
+├── README.md                                    # Quickstart, 5-format showcase & team installation guide
+├── requirements.txt                             # Cross-platform Python core & optional dependencies
 ├── LICENSE                                      # MIT License
-├── .env.example                                 # ElevenLabs credential template (copy to project .env)
-├── .gitignore                                   # Keeps .env, __pycache__, *.pyc out of git
+├── .env.example                                 # Credential template (Gemini API, Voice ID, optional ElevenLabs/overrides)
+├── .gitignore                                   # Excludes .env, .reel-studio-profile.json, characters/, work/, __pycache__
 ├── evals/
-│   └── evals.json                               # Scenario regression tests for skill behavior
+│   └── evals.json                               # Trigger & workflow regression eval scenarios (v5.0.0)
 ├── references/
-│   ├── artistic-direction-and-realism.md        # 5-block UGC prompts, 5 acting laws, cross-skill doctrines & self-audit
-│   ├── flow-prompts-and-safety.md               # Anti-filter & gaze-lock rules for Google Flow
-│   ├── multi-clip-consistency-and-local-h3.md   # Star topology, gflow-cli, Gemini API & local MiniMax-H3 guide
-│   ├── voice-and-character-reference.md         # Cast Kit v1 + Voice Sheet v1 + Shot Caller v2 templates
-│   ├── cta-and-dm-funnel.md                     # Instagram vs TikTok CTA & LinkDM automation playbooks
-│   └── audio-and-sound-matching.md              # Dual audio discovery (TikTok meme sounds + Shazam beat offsets)
+│   ├── onboarding-and-formats.md                # Phase 0 setup doctor guide, OS installers, providers & 5 video formats
+│   ├── hollywood-commercial-production-bible.md # Screenwriting, treatment, production design, costume/props & color script
+│   ├── de-slop-and-photorealism-masterclass.md  # De-slop realism, character sheets, FACS acting & Gate #1 face audits
+│   ├── shot-director-and-video-engines.md       # Camera/FOV°, Seedance 2.5 17-block spine, gflow veo-lite & Gate #2 trims
+│   ├── community-playbooks-and-learnings.md     # Verified learnings (§1–§14): 1.00x VO cadence, linear -13.8 LUFS, loop rules
+│   ├── artistic-direction-and-realism.md        # 5-block UGC prompts, natural hand choreography & Remotion 3D PIP
+│   ├── voice-and-character-reference.md         # 5-Phase Cast Kit, Voice Sheet & Shot Caller v2 split-screen pipeline
+│   ├── flow-prompts-and-safety.md               # Google Flow banned tokens, Head-Lead rule & eye gaze locks
+│   ├── multi-clip-consistency-and-local-h3.md   # Star topology, gflow-cli, Gemini API & optional local GPU examples
+│   ├── zero-halo-text-removal.md                # Carve LaMa FP32 + 4-DOF hybrid B-roll text/logo removal
+│   ├── voiceover-and-audio-mix.md               # Single-take Italian VO, chest warmth & ducked SFX mixing
+│   ├── viral-halo-and-free-analytics.md         # 70/30 Viral Halo strategy, IG/TikTok benchmarks & $0 analytics stack
+│   ├── audio-and-sound-matching.md              # Mute-first TikTok audio discovery, Shazam offsets & Scissors cues
+│   └── cta-and-dm-funnel.md                     # Instagram vs TikTok conversion funnels & LinkDM templates
 ├── resources/
-│   ├── eva_canonical_warm_armadio.png             # Preferred `@Eva` canonical smartphone UGC anchor
-│   ├── eva_con_tshirt.png                       # Dressed `@Eva` neutral studio anchor
-│   ├── eva_front_single.png                     # Canonical frontal portrait reference
-│   ├── eva_turnaround_1.jpg                     # Turnaround sheet
-│   ├── eva_voice_master.wav                     # 34s multi-inflection `@Eva` master voice reference (-16 LUFS)
+│   ├── eva_canonical_warm_armadio.png           # Built-in @Eva demo anchor (warm daylight UGC)
+│   ├── eva_studio_navy_anchor.jpg               # Built-in @Eva demo studio anchor
+│   ├── eva_con_tshirt.png                       # Built-in @Eva demo neutral studio portrait
+│   ├── eva_front_single.png                     # Built-in @Eva demo frontal portrait
+│   ├── eva_turnaround_1.jpg                     # Built-in @Eva demo turnaround sheet
+│   ├── eva_voice_master.wav                     # Built-in @Eva demo 34s master voice sample
 │   └── emoji_*.png                              # High-DPI iOS emoji PNGs for caption pills
 └── scripts/
-    ├── gflow_batch_ingest.py                    # check, trim, grade, popout-pip, gen-room-anchor, pick-anchor, match-audio
-    ├── reel_cloner.py                           # analyze, split, clean (temporal_4dof / pill_telea), caption, assemble, find-audio
-    ├── elevenlabs_voice_ref.py                  # Golden sample builder, IVC clone, expressive --timeline-json VO, request stitching & single-pass STS
-    ├── gemini_veo_video.py                      # Direct Gemini API Veo generation bridge
-    └── unsloth_h3_video.py                      # Local offline MiniMax-H3 Ref2VA CLI bridge
+    ├── check_setup.py                           # Stdlib-only OS dependency, provider & character setup doctor
+    ├── reel_cloner.py                           # Reference video analyzer, scene splitter, LaMa cleaner & assembler
+    ├── gflow_batch_ingest.py                    # Flow CLI check, adaptive trim, LAB/gamma grading, anchors & VP9 PIP
+    ├── neural_popout_pip.py                     # Isolated rembg u2net_human_seg true-alpha VP9 3D pop-out PIP
+    ├── commercial_assemble.py                   # Commercial diegetic foley mixer & J/L-cut sanitizer
+    ├── gemini_voice_director.py                 # Gemini 3.8 Flash TTS Voice Design, single-take & broadcast audio mix
+    ├── elevenlabs_voice_ref.py                  # Optional ElevenLabs IVC cloning, request stitching & STS unification
+    ├── find_viral_outliers.py                   # yt-dlp channel-median outlier scanner (views / median >= 2.5x)
+    ├── viral_preflight.py                       # Free local "Grow Now" script scorer (0–100, halo & promo modes)
+    ├── gemini_veo_video.py                      # Direct Gemini API Veo video bridge
+    └── unsloth_h3_video.py                      # Optional local Unsloth / sd-cli MiniMax-H3 Ref2VA bridge
 ```
 
 ---
@@ -78,39 +136,22 @@ reel-avatar-cloner/
 ## Quick CLI Reference
 
 ```bash
-# 1. Check Google Flow session & credits ($0 cost)
-python scripts/gflow_batch_ingest.py check
+# 1. First-run setup doctor (checks FFmpeg, Node.js, Python libs, gflow, Gemini API & characters)
+python scripts/check_setup.py
 
-# 2. Generate face-locked Room B anchor from canonical warm-wardrobe `@Eva` (Stills-First rule)
-python scripts/gflow_batch_ingest.py gen-room-anchor --room-preset grey-plaster --out ./work/anchor_grey.png
+# 2. Initialize a custom character workspace (drop 1-3 photos + optional voice sample inside)
+python scripts/check_setup.py --init-character "Marco"
 
-# 3. Sample-accurate EBU R128 adaptive silence trimming + 0-credit LAB gamma recovery
-python scripts/gflow_batch_ingest.py trim raw_01.mp4 --out trim_01.mp4 --adaptive-loudnorm
-python scripts/gflow_batch_ingest.py grade trim_01.mp4 --out grade_01.mp4 --room light-wall --gamma 1.10
+# 3. Design a custom Gemini 3.8 Italian/English voice once & test preview audio
+python scripts/gemini_voice_director.py --design-voice --display-name "Marco IT" --language it-IT --preview-out marco_preview.wav
 
-# 4. Generate expressive scene-synced voiceover onto a motion-graphics video (stability=0.42, style=0.18, -14 LUFS)
-python scripts/elevenlabs_voice_ref.py --expressive-tts --timeline-json scenes.json --video-in source.mp4 --video-out final_vo.mp4
+# 4. Clone a reference Reel (analyze cuts, build storyboard, clean B-roll with LaMa, swap character)
+python scripts/reel_cloner.py analyze reference.mp4 --workdir ./work
 
-# 5. Lock vocal consistency across multi-clip AI takes (single-pass ElevenLabs STS or 0-cost 8-band EQ)
-python scripts/elevenlabs_voice_ref.py --unify-dir ./eva_clips
-python scripts/gflow_batch_ingest.py match-audio grade_02.mp4 --ref golden_04.mp4 --out matched_02.mp4
-
-# 5. Export 1036x850 VP9 true-alpha (yuva420p) 3D pop-out PIP WebM for Remotion
-python scripts/gflow_batch_ingest.py popout-pip grade_01.mp4 --start 0.0 --duration 2.333 --y-offset 42 --out speak_ig_01.webm
-
-# 6. Analyze a reference Reel (cuts + OpenCV diff events) & clean panning B-roll with temporal_4dof
-python scripts/reel_cloner.py analyze source.mp4 --workdir ./work
-python scripts/reel_cloner.py clean ./work/clips/broll_raw.mp4 --out ./work/clips/broll_clean.mp4 --config ./work/clean.json
+# 5. Export true-alpha VP9 3D pop-out PIP for Remotion <OffthreadVideo transparent />
+uv run --python 3.12 --with rembg --with onnxruntime --with opencv-python-headless --with pillow --with numpy \
+  python scripts/neural_popout_pip.py take_01.mp4 --out-dir ./public/pip --crop-y 0.175 --card-top 148
 ```
-
----
-
-## Optional Companion Skills
-
-When installed inside a workspace alongside these open-source skills, `reel-avatar-cloner` routes directly to their exact tools and specs (summary doctrines are also bundled in [`references/artistic-direction-and-realism.md`](./references/artistic-direction-and-realism.md)):
-- **Measurement, Motion & Captions:** `reverse-any-video`, `motion-doctrine`, `cut-the-curve`, `seam-craft`, `oversized-cursor`, `captions-overlay`, `remotion-markup`, `remotion-captions`, `media-use`
-- **Hooks, Pacing & De-Slop:** `Jakeschincariol/instagram-agent-skill` (`ig-reel`, `ig-human`)
-- **AI Filmmaking & Voice Architecture Inspirations (`v2.1.0`):** Joey (`@noisygroup`) `Banana Pro Director` / `Cinema Worldbuilder` (`Cast Kit`, `Voice Sheet`, `Shot Caller`), `higgsfield-ai/skills` (`MCSLA` <200w spine), `elevenlabs/skills` + `NoizAI/skills` (`characteristic-voice`), `slhck/ffmpeg-normalize` & `csteinmetz1/matchering`
 
 ---
 

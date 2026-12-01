@@ -23,10 +23,10 @@ import urllib.request
 from pathlib import Path
 from typing import Optional
 
-DEFAULT_HF_HUB = Path(r"D:\AI\hf\hub")
+DEFAULT_HF_HUB = Path(os.environ.get("UNSLOTH_HF_HUB") or os.environ.get("HF_HUB_CACHE") or (Path.home() / ".cache" / "huggingface" / "hub"))
 H3_REPO_DIR = DEFAULT_HF_HUB / "models--unsloth--MiniMax-H3-GGUF" / "snapshots"
-UNSLOTH_SD_CPP_DIR = Path(r"C:\Users\empi0\.unsloth\stable-diffusion.cpp")
-UNSLOTH_STUDIO_SITE = Path(r"D:\UnslothStudio\unsloth_studio\Lib\site-packages")
+UNSLOTH_SD_CPP_DIR = Path(os.environ.get("UNSLOTH_SD_CPP_DIR") or (Path.home() / ".unsloth" / "stable-diffusion.cpp"))
+UNSLOTH_STUDIO_SITE = Path(os.environ.get("UNSLOTH_STUDIO_SITE") or (Path.home() / ".unsloth" / "studio_site"))
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VOICE_REF = SKILL_ROOT / "resources" / "eva_voice_master.wav"
 
